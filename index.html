@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Kismat — Before 2026 Ends</title>
+  <style>
+    :root {
+      --bg-cream: #fffaf4;
+      --blush: #fce8ec;
+      --peach: #ffeadb;
+      --lavender: #f0eaf9;
+      --gold: #d4a373;
+      --gold-dark: #b98657;
+      --ink: #3c3434;
+      --ink-soft: #6e6060;
+      --card-bg: #fffdf9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, #fdf6ee 0%, #fce9ed 40%, #efe9f8 75%, #fff5e8 100%);
+      background-size: 260% 260%;
+      animation: bgShift 18s ease infinite;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .serif {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    /* Ambient twinkle dots */
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .dot {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 8px 2px rgba(212, 163, 115, 0.4);
+      animation: twinkle var(--d, 4s) ease-in-out infinite;
+      opacity: 0.2;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.8); }
+      50% { opacity: 0.9; transform: scale(1.25); }
+    }
+
+    /* Screen 1: Envelope */
+    .envelope-screen {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+      transition: opacity 0.6s ease;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(212, 163, 115, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7d6b6b;
+      margin-bottom: 22px;
+    }
+
+    .badge span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 7vw, 3.1rem);
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 3.8vw, 1.15rem);
+      color: var(--ink-soft);
+      margin-bottom: 42px;
+    }
+
+    /* Envelope visual */
+    .envelope-box {
+      perspective: 1000px;
+      width: 100%;
+      max-width: 310px;
+      margin: 0 auto 38px;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 205px;
+      background: #f4e4d6;
+      border-radius: 14px;
+      box-shadow: 0 20px 42px -12px rgba(100, 82, 82, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      animation: floatEnv 4.5s ease-in-out infinite;
+      transition: transform 0.5s ease;
+    }
+
+    @keyframes floatEnv {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .envelope.opening {
+      animation: none;
+      transform: translateY(8px) scale(0.98);
+    }
+
+    .letter-peek {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 12px;
+      bottom: 12px;
+      background: #fffdf9;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+      z-index: 2;
+    }
+
+    .envelope.opening .letter-peek {
+      transform: translateY(-76px);
+    }
+
+    .pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .pocket::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      border-style: solid;
+      border-width: 102px 0 102px 158px;
+      border-color: transparent transparent transparent #f1dccb;
+    }
+
+    .pocket::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      border-style: solid;
+      border-width: 102px 158px 102px 0;
+      border-color: transparent #ebd4c2 transparent transparent;
+    }
+
+    .pocket-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      margin: 0 auto;
+      border-style: solid;
+      border-width: 0 155px 110px 155px;
+      border-color: transparent transparent #f7e9dc transparent;
+      z-index: 3;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 112px;
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.28s;
+      z-index: 4;
+    }
+
+    .flap-inner {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #e9ceba 0%, #f4e2d3 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+    }
+
+    .envelope.opening .flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .star-seal {
+      position: absolute;
+      top: 88px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #e7be95, #c38f62);
+      box-shadow: 0 6px 14px rgba(138, 95, 60, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fffaf4;
+      font-size: 18px;
+      z-index: 5;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .envelope.opening .star-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.6);
+    }
+
+    .open-btn {
+      appearance: none;
+      border: none;
+      background: linear-gradient(135deg, #d4a373, #c38d5e);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px 34px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -6px rgba(212, 163, 115, 0.55);
+      transition: transform 0.2s ease, filter 0.2s ease;
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 10px 24px -6px rgba(212, 163, 115, 0.5), 0 0 0 0 rgba(212, 163, 115, 0.35); }
+      50% { box-shadow: 0 12px 26px -6px rgba(212, 163, 115, 0.6), 0 0 0 10px rgba(212, 163, 115, 0); }
+    }
+
+    .open-btn:active {
+      transform: scale(0.96);
+    }
+
+    .hint-text {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #8f7f7f;
+    }
+
+    /* Screen 2: Main Content */
+    .hidden {
+      display: none !important;
+    }
+
+    .content-screen {
+      position: relative;
+      z-index: 10;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 64px 18px 60px;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.12s; }
+    .delay-2 { animation-delay: 0.28s; }
+    .delay-3 { animation-delay: 0.42s; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Letter Stationery Card */
+    .letter-card {
+      background-color: var(--card-bg);
+      background-image: linear-gradient(to bottom, transparent 31px, rgba(212, 163, 115, 0.08) 32px);
+      background-size: 100% 32px;
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 46px -16px rgba(95, 78, 78, 0.16), 0 0 0 1px rgba(212, 163, 115, 0.25);
+      margin-bottom: 42px;
+    }
+
+    @media (min-width: 600px) {
+      .letter-card {
+        padding: 44px 42px;
+      }
+    }
+
+    .letter-heading {
+      font-size: clamp(1.8rem, 5vw, 2.3rem);
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .letter-sub {
+      font-size: 14px;
+      font-style: italic;
+      color: #8c7b7b;
+      margin-bottom: 24px;
+    }
+
+    .letter-body p {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: #463c3c;
+      margin-bottom: 16px;
+    }
+
+    .letter-sign {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(212, 163, 115, 0.28);
+      text-align: right;
+    }
+
+    .letter-sign .wish {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+    }
+
+    .letter-sign .from {
+      font-size: 19px;
+      font-style: italic;
+      color: var(--gold-dark);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Quote Note Cards */
+    .section-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 4.5vw, 1.85rem);
+      color: var(--ink);
+      margin-top: 4px;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 520px) {
+      .notes-grid {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+        margin: 0 auto;
+        gap: 24px;
+      }
+    }
+
+    .note-card {
+      position: relative;
+      border-radius: 16px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 14px 28px -12px rgba(80, 64, 64, 0.16), 0 0 0 1px rgba(212, 163, 115, 0.18);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+    }
+
+    .note-card:hover {
+      transform: rotate(0deg) translateY(-4px) !important;
+      box-shadow: 0 20px 34px -12px rgba(80, 64, 64, 0.22);
+    }
+
+    .note-1 {
+      background: linear-gradient(145deg, #fff5e9 0%, #fce8ec 100%);
+      transform: rotate(-1.8deg);
+    }
+
+    .note-2 {
+      background: linear-gradient(145deg, #f1ecfb 0%, #fffaf2 100%);
+      transform: rotate(1.6deg);
+    }
+
+    .tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 64px;
+      height: 20px;
+      background: rgba(255, 219, 194, 0.85);
+      border-left: 1px dashed rgba(255, 255, 255, 0.75);
+      border-right: 1px dashed rgba(255, 255, 255, 0.75);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+    }
+
+    .note-2 .tape {
+      background: rgba(232, 223, 245, 0.88);
+      transform: translateX(-50%) rotate(2deg);
+    }
+
+    .note-text {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Footer Wish Button */
+    .footer {
+      margin-top: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .wish-btn {
+      appearance: none;
+      border: none;
+      background: linear-gradient(135deg, #d4a373, #dfb286, #c69160);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -8px rgba(212, 163, 115, 0.55);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .wish-btn:active {
+      transform: scale(0.96);
+    }
+
+    .back-btn {
+      appearance: none;
+      border: 1px solid rgba(212, 163, 115, 0.35);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .footer-note {
+      font-size: 11px;
+      color: #9a8b8b;
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #3c3434;
+      color: #fffaf4;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 999px;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 70;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background sparkles -->
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Screen 1: Animated Envelope -->
+  <section id="envelope-screen" class="envelope-screen">
+    <div class="badge">
+      <span></span> Before 2026 Ends <span></span>
+    </div>
+
+    <h1 class="hero-title serif">For Kismat — Before 2026 Ends</h1>
+    <p class="hero-subtitle">A small gift for you.</p>
+      <span></span> Before 2026 Ends <span></span>
+    </div>
+
+    <h1 class="hero-title serif">Dear Kismat,</h1>
+    <p class="hero-subtitle">A small gift for you before 2026 ends.</p>
+
+    <div class="envelope-box">
+      <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Open Letter">
+        <div class="letter-peek">
+          <span class="serif" style="color:#b98657; font-style:italic; font-size:18px;">For you ✨</span>
+          <span style="font-size:11px; color:#8f7f7f; margin-top:4px;">A little year-end note</span>
+        </div>
+        <div class="pocket"></div>
+        <div class="pocket-bottom"></div>
+        <div class="flap">
+          <div class="flap-inner"></div>
+        </div>
+        <div class="star-seal">✦</div>
+      </div>
+    </div>
+
+    <button type="button" id="open-btn" class="open-btn">Tap to Open</button>
+    <p class="hint-text">Tap the envelope or button above</p>
+  </section>
+
+  <!-- Screen 2: Letter & Polaroids -->
+  <main id="content-screen" class="content-screen hidden">
+    <!-- Honest Letter -->
+    <article class="letter-card fade-up delay-1">
+      <h2 class="letter-heading serif">Dear Kismat,</h2>
+      <p class="letter-sub">A small gift for you before 2026 ends.</p>
+
+      <div class="letter-body">
+        <p>Honestly bolun toh main tere baare mein pehle sochta tha ki tu itna gusse mein kyun rehti hai — like aisa lagta tha ki bachpan mein kisi ne teri chocolate chura li ho 😄. Aur sach kahun toh mujhe teri ID pehle hi mil gayi thi, par maine follow aur message isliye nahi kiya ki kahin tu mere naam ki FIR na likh de!</p>
+
+        <p>Lekin woh kehte hain na ki jo dikhta hai woh hota nahi. Par maine himmat karke tujhe message kiya, thodi baat ki, toh pata chala ki tu itni bhi gusse wali nahi hai. Toh 2026 mein meri ek misunderstanding toh door ho gayi!</p>
+
+        <p>Ab pata chala ki tu toh ghar pe rehke, apni neend poori karke aur apne hisaab se jee ke mast chill rehti hai — aur mere saamne toh tu kaafi cool hai. Isliye tujhse baat karke sach mein maza aata hai.</p>
+
+        <p>Baaki tu kaafi strong hai yaar, aur aage life mein tu jo bhi karegi, mujhe poora yakeen hai ki tu kar legi. Bas 2027 mein apni neend aise hi poori karti rehna, thoda kam stress lena, aur khush rehna. Kabhi kuch bolne ka mann ho ya bas timepass baat karni ho, toh message kar dena (ab FIR ka dar nahi raha mujhe 😄).</p>
+      </div>
+
+      <div class="letter-sign">
+        <span class="wish">Happy New Year, Kismat ✨</span>
+        <span class="from serif">— Uday</span>
+      </div>
+    </article>
+
+    <!-- 2 Aesthetic Quote Cards -->
+    <section class="fade-up delay-2">
+      <div class="section-header">
+        <div class="section-kicker">Little Reminders</div>
+        <h3 class="section-title serif">For 2027 & Beyond ✨</h3>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card note-1">
+          <div class="tape"></div>
+          <p class="note-text serif">2027 Rule No. 1: Good sleep, zero stress, aur jo marzi woh kar. ✨</p>
+        </div>
+
+        <div class="note-card note-2">
+          <div class="tape"></div>
+          <p class="note-text serif">2027 ka plan: neend poori, free ka drama zero, aur gussa flight mode pe ✈️😂</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Wish Action -->
+    <footer class="footer fade-up delay-3">
+      <button type="button" id="wish-btn" class="wish-btn">Make a Wish for 2027 ✨</button>
+      <button type="button" id="back-btn" class="back-btn">← Back to Envelope</button>
+      <p class="footer-note">2026 → 2027</p>
+    </footer>
+  </main>
+
+  <!-- Toast message -->
+  <div id="toast" class="toast">Hope 2027 brings you good sleep, zero stress, and lots of smiles ✨</div>
+
+  <script>
+    // Soft background twinkles
+    (function createSparkles() {
+      const container = document.getElementById('sparkles');
+      const count = 20;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+        const size = Math.random() * 4 + 2;
+        dot.style.width = size + 'px';
+        dot.style.height = size + 'px';
+        dot.style.left = Math.random() * 100 + '%';
+        dot.style.top = Math.random() * 100 + '%';
+        dot.style.setProperty('--d', (Math.random() * 3 + 3) + 's');
+        dot.style.animationDelay = (Math.random() * 4) + 's';
+        container.appendChild(dot);
+      }
+    })();
+
+    // Envelope opening & back transition
+    const envelopeScreen = document.getElementById('envelope-screen');
+    const contentScreen = document.getElementById('content-screen');
+    const envelope = document.getElementById('envelope');
+    const openBtn = document.getElementById('open-btn');
+    const backBtn = document.getElementById('back-btn');
+
+    function openGift() {
+      if (envelope.classList.contains('opening')) return;
+      envelope.classList.add('opening');
+      openBtn.disabled = true;
+
+      setTimeout(function () {
+        envelopeScreen.style.opacity = '0';
+        setTimeout(function () {
+          envelopeScreen.classList.add('hidden');
+          contentScreen.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 500);
+      }, 750);
+    }
+
+    envelope.addEventListener('click', openGift);
+    envelope.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') openGift();
+    });
+    openBtn.addEventListener('click', openGift);
+
+    backBtn.addEventListener('click', function () {
+      contentScreen.classList.add('hidden');
+      envelopeScreen.classList.remove('hidden');
+      envelope.classList.remove('opening');
+      openBtn.disabled = false;
+      requestAnimationFrame(function () {
+        envelopeScreen.style.opacity = '1';
+      });
+    });
+
+    // Golden sparkle confetti burst
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    const wishBtn = document.getElementById('wish-btn');
+    const toast = document.getElementById('toast');
+    let particles = [];
+    let animId = null;
+    let toastTimer = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function drawStar(cx, cy, r) {
+      ctx.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const outer = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+        const inner = outer + Math.PI / 5;
+        ctx.lineTo(cx + Math.cos(outer) * r, cy + Math.sin(outer) * r);
+        ctx.lineTo(cx + Math.cos(inner) * (r * 0.45), cy + Math.sin(inner) * (r * 0.45));
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function launchConfetti() {
+      const colors = ['#d4a373', '#f2cf9e', '#fce1e4', '#e8dff5', '#ffd8be', '#fff3cf'];
+      const ox = window.innerWidth / 2;
+      const oy = window.innerHeight * 0.65;
+
+      for (let i = 0; i < 90; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 7 + 3;
+        particles.push({
+          x: ox,
+          y: oy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4,
+          size: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI,
+          vrot: (Math.random() - 0.5) * 0.2,
+          alpha: 1,
+          star: Math.random() > 0.45
+        });
+      }
+      if (!animId) stepConfetti();
+    }
+
+    function stepConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(function (p) { return p.alpha > 0.02; });
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.14;
+        p.vx *= 0.99;
+        p.rot += p.vrot;
+        p.alpha -= 0.008;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        if (p.star) {
+          drawStar(0, 0, p.size);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      if (particles.length > 0) {
+        animId = requestAnimationFrame(stepConfetti);
+      } else {
+        animId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    wishBtn.addEventListener('click', function () {
+      launchConfetti();
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.remove('show');
+      }, 3800);
+    });
+  </script>
+</body>
+</html>
